@@ -61,6 +61,54 @@
       ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Con qué sistemas académicos y CRMs se integran?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nos conectamos con los principales sistemas de gestión académica, LMS y CRMs del mercado: SIU Guaraní, Banner, PeopleSoft, Moodle, Canvas, Blackboard, HubSpot, Salesforce, Oracle y SQL Server, mediante conectores nativos o pipelines ETL a medida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo garantizan la seguridad y privacidad de los datos estudiantiles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Toda la arquitectura se despliega dentro del propio tenant cloud de la institución. Aplicamos cifrado en tránsito y en reposo, seguridad a nivel de fila (RLS) en Power BI, gobierno de accesos basado en roles y cumplimiento normativo estricto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tiempo toma ver los primeros resultados?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trabajamos con entregas iterativas. En las primeras 4 a 6 semanas desplegamos la base del Data Warehouse y los primeros tableros ejecutivos en producción, avanzando luego hacia modelos predictivos de retención y optimización comercial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesitamos tener toda nuestra infraestructura ya migrada a Azure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Diseñamos arquitecturas multi-cloud sobre Microsoft Azure, AWS y Google Cloud, así como esquemas híbridos conectados de forma segura con servidores on-premise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué licencias de Power BI o nube requiere nuestra institución?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auditamos el volumen de datos y cantidad de usuarios para recomendar el esquema más rentable (Power BI Pro, Premium Per User o Microsoft Fabric), aprovechando descuentos educativos y evitando sobrecostos."
+          }
+        }
+      ]
+    }
+    </script>
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +132,7 @@
     </script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=2.2">
+    <link rel="stylesheet" href="style.css?v=2.3">
 </head>
 <body>
 
@@ -137,11 +185,12 @@
             <!-- Desktop Navigation Links -->
             <ul class="nav-links-desktop">
                 <li><a href="#soluciones" class="nav-link-item" data-i18n="nav-sol">Soluciones</a></li>
-                <li><a href="#impacto" class="nav-link-item" data-i18n="nav-imp">Impacto</a></li>
+                <li><a href="#casos" class="nav-link-item" data-i18n="nav-cases">Casos</a></li>
                 <li><a href="#educacion" class="nav-link-item" data-i18n="nav-edu">Educación Superior</a></li>
-                <li><a href="#stack" class="nav-link-item" data-i18n="nav-stack">Tecnología</a></li>
+                <li><a href="#proceso" class="nav-link-item" data-i18n="nav-process">Proceso</a></li>
+                <li><a href="#faq" class="nav-link-item" data-i18n="nav-faq">FAQ</a></li>
                 <li>
-                    <a href="mailto:info@querytech.com.ar" class="nav-cta-btn">
+                    <a href="#contacto" class="nav-cta-btn">
                         <span data-i18n="nav-btn">Contáctanos</span>
                         <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
                     </a>
@@ -169,13 +218,15 @@
             </div>
             <ul class="mobile-nav-links">
                 <li><a href="#soluciones" class="mobile-nav-link" data-i18n="nav-sol">Soluciones</a></li>
-                <li><a href="#impacto" class="mobile-nav-link" data-i18n="nav-imp">Impacto</a></li>
+                <li><a href="#casos" class="mobile-nav-link" data-i18n="nav-cases">Casos</a></li>
                 <li><a href="#educacion" class="mobile-nav-link" data-i18n="nav-edu">Educación Superior</a></li>
+                <li><a href="#proceso" class="mobile-nav-link" data-i18n="nav-process">Proceso</a></li>
                 <li><a href="#stack" class="mobile-nav-link" data-i18n="nav-stack">Tecnología</a></li>
+                <li><a href="#faq" class="mobile-nav-link" data-i18n="nav-faq">FAQ</a></li>
             </ul>
         </div>
         <div class="mobile-drawer-footer">
-            <a href="mailto:info@querytech.com.ar" class="btn-primary" style="justify-content: center;">
+            <a href="#contacto" class="btn-primary mobile-nav-link" style="justify-content: center; font-size: 1rem;">
                 <span data-i18n="nav-btn">Contáctanos</span>
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -204,13 +255,13 @@
                 </p>
 
                 <div class="hero-actions reveal-on-scroll delay-3">
-                    <a href="#soluciones" class="btn-primary">
-                        <span data-i18n="hero-btn-primary">Explorar soluciones</span>
-                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-                    </a>
-                    <a href="mailto:info@querytech.com.ar" class="btn-secondary">
+                    <a href="#contacto" class="btn-primary">
                         <span data-i18n="hero-btn-secondary">Agendar llamada técnica</span>
                         <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                    </a>
+                    <a href="#soluciones" class="btn-secondary">
+                        <span data-i18n="hero-btn-primary">Explorar soluciones</span>
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
                     </a>
                 </div>
 
@@ -226,6 +277,134 @@
                     <div class="hero-badge-item">
                         <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
                         <span data-i18n="hero-badge-3">Arquitectura Medallion Lakehouse</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Dashboard & Architecture Preview -->
+                <div class="hero-preview-shell reveal-on-scroll delay-4" aria-label="Vista previa interactiva de analítica predictiva">
+                    <div class="preview-window-bar">
+                        <div class="preview-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="preview-tabs" role="tablist" aria-label="Vistas de demostración">
+                            <button class="preview-tab active" role="tab" aria-selected="true" data-preview-tab="retention" data-i18n="prev-tab-1">
+                                Retención Predictiva
+                            </button>
+                            <button class="preview-tab" role="tab" aria-selected="false" data-preview-tab="medallion" data-i18n="prev-tab-2">
+                                Arquitectura Medallion
+                            </button>
+                        </div>
+                        <div class="preview-live-pill">
+                            <span class="pulse-dot"></span>
+                            <span>Power BI • Azure ML</span>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Retention Dashboard -->
+                    <div class="preview-panel active" id="preview-panel-retention" role="tabpanel">
+                        <div class="preview-kpi-grid">
+                            <div class="preview-kpi-card">
+                                <span class="preview-kpi-label" data-i18n="prev-kpi-1">Tasa de Retención</span>
+                                <div class="preview-kpi-val-row">
+                                    <strong>91.4%</strong>
+                                    <span class="kpi-trend positive">+6.8%</span>
+                                </div>
+                            </div>
+                            <div class="preview-kpi-card">
+                                <span class="preview-kpi-label" data-i18n="prev-kpi-2">Alertas Tempranas Activas</span>
+                                <div class="preview-kpi-val-row">
+                                    <strong>142</strong>
+                                    <span class="kpi-trend neutral" data-i18n="prev-kpi-2-sub">Cohorte 1er Año</span>
+                                </div>
+                            </div>
+                            <div class="preview-kpi-card">
+                                <span class="preview-kpi-label" data-i18n="prev-kpi-3">Precisión del Modelo (AUC)</span>
+                                <div class="preview-kpi-val-row">
+                                    <strong>87.2%</strong>
+                                    <span class="kpi-trend positive">XGBoost</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-body-split">
+                            <div class="preview-chart-box">
+                                <div class="preview-box-header">
+                                    <span data-i18n="prev-chart-title">Evolución de Retención vs. Línea Base</span>
+                                    <span class="preview-legend"><i class="legend-dot primary"></i> <span data-i18n="prev-chart-legend">Con Modelo IA</span></span>
+                                </div>
+                                <svg class="preview-sparkline" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="retentionArea" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                                            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Baseline dashed -->
+                                    <path d="M10 95 Q 110 92, 210 88 T 410 82" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="5 5"/>
+                                    <!-- AI Retention Area -->
+                                    <path d="M10 92 C 70 84, 130 68, 200 54 C 270 40, 340 28, 410 18 L 410 120 L 10 120 Z" fill="url(#retentionArea)"/>
+                                    <!-- AI Retention Line -->
+                                    <path d="M10 92 C 70 84, 130 68, 200 54 C 270 40, 340 28, 410 18" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                                    <circle cx="200" cy="54" r="4.5" fill="#0078D4" stroke="#38BDF8" stroke-width="2"/>
+                                    <circle cx="410" cy="18" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+                                </svg>
+                            </div>
+
+                            <div class="preview-alerts-box">
+                                <div class="preview-box-header">
+                                    <span data-i18n="prev-alerts-title">Scoring de Riesgo en Tiempo Real</span>
+                                </div>
+                                <div class="preview-alert-row">
+                                    <div>
+                                        <strong data-i18n="prev-alert-1-t">Ingeniería • 1er Año</strong>
+                                        <small data-i18n="prev-alert-1-d">Baja interacción LMS + 2 inasistencias</small>
+                                    </div>
+                                    <span class="risk-pill high">84%</span>
+                                </div>
+                                <div class="preview-alert-row">
+                                    <div>
+                                        <strong data-i18n="prev-alert-2-t">Ciencias Económicas • 2do Año</strong>
+                                        <small data-i18n="prev-alert-2-d">Mora administrativa + caída en parcial</small>
+                                    </div>
+                                    <span class="risk-pill med">67%</span>
+                                </div>
+                                <div class="preview-alert-row">
+                                    <div>
+                                        <strong data-i18n="prev-alert-3-t">Posgrado Online • Cohorte B</strong>
+                                        <small data-i18n="prev-alert-3-d">Sin acceso a plataforma hace 12 días</small>
+                                    </div>
+                                    <span class="risk-pill low">42%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Medallion Architecture -->
+                    <div class="preview-panel" id="preview-panel-medallion" role="tabpanel" hidden>
+                        <div class="medallion-pipeline">
+                            <div class="medallion-stage">
+                                <span class="stage-badge bronze">BRONZE</span>
+                                <h4 data-i18n="med-1-t">Ingestión Raw</h4>
+                                <p data-i18n="med-1-d">SIU Guaraní, Moodle, Canvas, HubSpot y ERPs vía Azure Data Factory.</p>
+                            </div>
+                            <div class="medallion-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></div>
+                            <div class="medallion-stage">
+                                <span class="stage-badge silver">SILVER</span>
+                                <h4 data-i18n="med-2-t">Curación & Calidad</h4>
+                                <p data-i18n="med-2-d">Normalización, deduplicación y Delta Loads automatizados en Databricks / Fabric.</p>
+                            </div>
+                            <div class="medallion-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></div>
+                            <div class="medallion-stage">
+                                <span class="stage-badge gold">GOLD</span>
+                                <h4 data-i18n="med-3-t">Analítica & IA</h4>
+                                <p data-i18n="med-3-d">Tableros Power BI con seguridad RLS + modelos predictivos en producción.</p>
+                            </div>
+                        </div>
+                        <div class="medallion-metrics-bar">
+                            <span><i class="fa-solid fa-bolt" aria-hidden="true"></i> <span data-i18n="med-m-1">Delta Load promedio: 4.2 min</span></span>
+                            <span><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="med-m-2">RLS activo por facultad y rol</span></span>
+                            <span><i class="fa-solid fa-check-double" aria-hidden="true"></i> <span data-i18n="med-m-3">Linaje y auditoría 100% trazable</span></span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -376,7 +555,70 @@
             </div>
         </section>
 
-        <!-- 6. Higher Education Specialization Section -->
+        <!-- 6. Case Studies / Proven Impact Section -->
+        <section id="casos" class="cases-section">
+            <div class="container">
+                <div class="section-header-wrap reveal-on-scroll">
+                    <div class="section-tag" data-i18n="cases-tag">IMPACTO COMPROBADO</div>
+                    <h2 class="section-title" data-i18n="cases-title">Resultados medibles en producción</h2>
+                    <p class="section-subtitle" data-i18n="cases-subtitle">
+                        Proyectos reales implementados en instituciones educativas y organizaciones corporativas (datos anonimizados por NDA).
+                    </p>
+                </div>
+
+                <div class="cases-grid">
+                    <article class="case-card interactive-glow-card reveal-on-scroll">
+                        <div class="case-top">
+                            <span class="case-sector-tag" data-i18n="case1-sector">Universidad Privada • +12.000 alumnos</span>
+                            <div class="case-metric">-18%</div>
+                            <h3 class="case-title" data-i18n="case1-title">Reducción en deserción de 1er año</h3>
+                            <p class="case-desc" data-i18n="case1-desc">
+                                Unificamos datos de LMS, asistencia y gestión académica para entrenar un modelo de riesgo temprano que alerta a tutorías 6 semanas antes del abandono.
+                            </p>
+                        </div>
+                        <div class="case-tags">
+                            <span>Azure ML</span>
+                            <span>Power BI</span>
+                            <span>Python</span>
+                        </div>
+                    </article>
+
+                    <article class="case-card interactive-glow-card reveal-on-scroll delay-1">
+                        <div class="case-top">
+                            <span class="case-sector-tag" data-i18n="case2-sector">Red Universitaria Multi-Sede</span>
+                            <div class="case-metric">-75%</div>
+                            <h3 class="case-title" data-i18n="case2-title">Tiempo de cierre de reportes rectorales</h3>
+                            <p class="case-desc" data-i18n="case2-desc">
+                                Reemplazamos planillas manuales por un Data Warehouse Medallion con actualización nocturna y tableros ejecutivos gobernados con RLS por decano y facultad.
+                            </p>
+                        </div>
+                        <div class="case-tags">
+                            <span>Microsoft Fabric</span>
+                            <span>SQL Server</span>
+                            <span>RLS Power BI</span>
+                        </div>
+                    </article>
+
+                    <article class="case-card interactive-glow-card reveal-on-scroll delay-2">
+                        <div class="case-top">
+                            <span class="case-sector-tag" data-i18n="case3-sector">Escuela de Negocios & Posgrados</span>
+                            <div class="case-metric">+31%</div>
+                            <h3 class="case-title" data-i18n="case3-title">Incremento en conversión de matrícula</h3>
+                            <p class="case-desc" data-i18n="case3-desc">
+                                Integramos HubSpot con el ERP académico y desplegamos un scoring de propensión de inscripción para priorizar el seguimiento comercial en tiempo real.
+                            </p>
+                        </div>
+                        <div class="case-tags">
+                            <span>HubSpot API</span>
+                            <span>Databricks</span>
+                            <span>Power BI</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Higher Education Specialization Section -->
         <section id="educacion" class="education-section">
             <div class="container">
                 <div class="edu-showcase-container reveal-on-scroll">
@@ -423,7 +665,50 @@
             </div>
         </section>
 
-        <!-- 7. Technology & Infrastructure Showcase -->
+        <!-- 8. Methodology / How We Work Section -->
+        <section id="proceso" class="process-section">
+            <div class="container">
+                <div class="section-header-wrap reveal-on-scroll">
+                    <div class="section-tag" data-i18n="proc-tag">METODOLOGÍA</div>
+                    <h2 class="section-title" data-i18n="proc-title">De datos dispersos a decisiones predictivas en semanas</h2>
+                    <p class="section-subtitle" data-i18n="proc-subtitle">
+                        Un proceso iterativo, transparente y orientado a entregas rápidas de alto impacto institucional.
+                    </p>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-step reveal-on-scroll">
+                        <div class="process-step-num">01</div>
+                        <span class="process-duration" data-i18n="proc-1-time">Semanas 1–2</span>
+                        <h3 data-i18n="proc-1-t">Diagnóstico & Arquitectura</h3>
+                        <p data-i18n="proc-1-d">Relevamos fuentes de datos (ERP, LMS, CRM), definimos KPIs prioritarios y diseñamos el blueprint cloud.</p>
+                    </div>
+
+                    <div class="process-step reveal-on-scroll delay-1">
+                        <div class="process-step-num">02</div>
+                        <span class="process-duration" data-i18n="proc-2-time">Semanas 3–5</span>
+                        <h3 data-i18n="proc-2-t">Data Warehouse Medallion</h3>
+                        <p data-i18n="proc-2-d">Construimos pipelines automatizados Bronze, Silver y Gold con controles de calidad y cargas incrementales.</p>
+                    </div>
+
+                    <div class="process-step reveal-on-scroll delay-2">
+                        <div class="process-step-num">03</div>
+                        <span class="process-duration" data-i18n="proc-3-time">Semanas 6–9</span>
+                        <h3 data-i18n="proc-3-t">Modelos Predictivos & BI</h3>
+                        <p data-i18n="proc-3-d">Entrenamos algoritmos de retención/conversión y publicamos tableros ejecutivos en Power BI con RLS.</p>
+                    </div>
+
+                    <div class="process-step reveal-on-scroll delay-3">
+                        <div class="process-step-num">04</div>
+                        <span class="process-duration" data-i18n="proc-4-time">Continuo</span>
+                        <h3 data-i18n="proc-4-t">Adopción & Gobierno</h3>
+                        <p data-i18n="proc-4-d">Capacitamos a tus equipos, monitoreamos la precisión de los modelos y escalamos nuevos casos de uso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Technology & Infrastructure Showcase -->
         <section id="stack" class="tech-stack-section">
             <div class="container">
                 <div class="section-header-wrap reveal-on-scroll">
@@ -468,22 +753,145 @@
             </div>
         </section>
 
-        <!-- 8. High-Conversion Call To Action -->
-        <section class="cta-section">
+        <!-- 10. Frequently Asked Questions (FAQ) -->
+        <section id="faq" class="faq-section">
             <div class="container">
-                <div class="cta-box reveal-on-scroll">
-                    <h2 class="cta-headline" data-i18n="cta-title">¿Listo para transformar la toma de decisiones con IA?</h2>
-                    <p class="cta-description" data-i18n="cta-desc">
-                        Conversa con uno de nuestros arquitectos de datos y descubre cómo podemos potenciar los resultados de tu institución.
+                <div class="section-header-wrap reveal-on-scroll">
+                    <div class="section-tag" data-i18n="faq-tag">PREGUNTAS FRECUENTES</div>
+                    <h2 class="section-title" data-i18n="faq-title">Respuestas claras antes de empezar</h2>
+                    <p class="section-subtitle" data-i18n="faq-subtitle">
+                        Lo que suelen consultarnos rectores, directores académicos y líderes de tecnología.
                     </p>
-                    <div class="cta-actions-wrap">
-                        <a href="mailto:info@querytech.com.ar" class="btn-cta-white">
-                            <span data-i18n="cta-btn">Hablar con un especialista</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                        <a href="mailto:info@querytech.com.ar" class="cta-email-link" data-i18n="cta-secondary">
-                            Escríbenos a info@querytech.com.ar
-                        </a>
+                </div>
+
+                <div class="faq-list reveal-on-scroll">
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span data-i18n="faq-1-q">¿Con qué sistemas académicos y CRMs se integran?</span>
+                            <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <p data-i18n="faq-1-a">Nos conectamos con los principales sistemas de gestión académica, LMS y CRMs del mercado: SIU Guaraní, Banner, PeopleSoft, Moodle, Canvas, Blackboard, HubSpot, Salesforce, Oracle y SQL Server, mediante conectores nativos o pipelines ETL a medida.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span data-i18n="faq-2-q">¿Cómo garantizan la seguridad y privacidad de los datos estudiantiles?</span>
+                            <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <p data-i18n="faq-2-a">Toda la arquitectura se despliega dentro del propio tenant cloud de la institución. Aplicamos cifrado en tránsito y en reposo, seguridad a nivel de fila (RLS) en Power BI, gobierno de accesos basado en roles y cumplimiento normativo estricto.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span data-i18n="faq-3-q">¿Cuánto tiempo toma ver los primeros resultados?</span>
+                            <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <p data-i18n="faq-3-a">Trabajamos con entregas iterativas. En las primeras 4 a 6 semanas desplegamos la base del Data Warehouse y los primeros tableros ejecutivos en producción, avanzando luego hacia modelos predictivos de retención y optimización comercial.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span data-i18n="faq-4-q">¿Necesitamos tener toda nuestra infraestructura ya migrada a Azure?</span>
+                            <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <p data-i18n="faq-4-a">No. Diseñamos arquitecturas multi-cloud sobre Microsoft Azure, AWS y Google Cloud, así como esquemas híbridos conectados de forma segura con servidores on-premise.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span data-i18n="faq-5-q">¿Qué licencias de Power BI o nube requiere nuestra institución?</span>
+                            <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <p data-i18n="faq-5-a">Auditamos el volumen de datos y cantidad de usuarios para recomendar el esquema más rentable (Power BI Pro, Premium Per User o Microsoft Fabric), aprovechando descuentos educativos y evitando sobrecostos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. High-Conversion Contact & Technical Discovery Section -->
+        <section id="contacto" class="cta-section">
+            <div class="container">
+                <div class="contact-panel reveal-on-scroll">
+                    <div class="contact-info-col">
+                        <div class="section-tag" style="color: #7DD3FC;" data-i18n="contact-tag">DIAGNÓSTICO TÉCNICO</div>
+                        <h2 class="cta-headline" style="text-align: left;" data-i18n="cta-title">¿Listo para transformar la toma de decisiones con IA?</h2>
+                        <p class="cta-description" style="text-align: left; margin: 0 0 2rem;" data-i18n="cta-desc">
+                            Conversa con uno de nuestros arquitectos de datos y descubre cómo podemos potenciar los resultados de tu institución.
+                        </p>
+
+                        <div class="contact-quick-actions">
+                            <button type="button" class="quick-action-btn" id="open-chat-btn">
+                                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                                <span data-i18n="contact-chat-btn">Iniciar chat en vivo ahora</span>
+                            </button>
+                            <button type="button" class="quick-action-btn" id="copy-email-btn" data-email="info@querytech.com.ar">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                <span id="copy-email-label">info@querytech.com.ar</span>
+                            </button>
+                        </div>
+
+                        <div class="contact-sla-note">
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                            <span data-i18n="contact-sla">Respuesta garantizada en menos de 24 hs hábiles.</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-col">
+                        <form id="contact-form" class="contact-form" action="https://formsubmit.co/ajax/info@querytech.com.ar" method="POST" novalidate>
+                            <input type="hidden" name="_subject" value="Nueva consulta desde querytech.com.ar">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="cf-name" data-i18n="form-name">Nombre y apellido</label>
+                                    <input type="text" id="cf-name" name="name" required autocomplete="name" placeholder="Ej. María González">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cf-email" data-i18n="form-email">Email institucional / corporativo</label>
+                                    <input type="email" id="cf-email" name="email" required autocomplete="email" placeholder="nombre@institucion.edu">
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="cf-org" data-i18n="form-org">Institución / Empresa</label>
+                                    <input type="text" id="cf-org" name="organization" required autocomplete="organization" placeholder="Universidad / Organización">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cf-topic" data-i18n="form-topic">Área de interés</label>
+                                    <select id="cf-topic" name="topic">
+                                        <option value="Retención Estudiantil / IA" data-i18n="form-opt-1">Retención Estudiantil & IA Predictiva</option>
+                                        <option value="Power BI & Dashboards" data-i18n="form-opt-2">Power BI & Dashboards Ejecutivos</option>
+                                        <option value="Data Engineering / Lakehouse" data-i18n="form-opt-3">Data Engineering & Medallion Lakehouse</option>
+                                        <option value="Data Governance & RLS" data-i18n="form-opt-4">Data Governance & Seguridad RLS</option>
+                                        <option value="Otro" data-i18n="form-opt-5">Otro proyecto de datos</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cf-message" data-i18n="form-msg">Contanos brevemente tu desafío</label>
+                                <textarea id="cf-message" name="message" rows="3" required placeholder="Ej. Buscamos unificar datos de Moodle y nuestro ERP para predecir deserción..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-cta-white form-submit-btn" id="cf-submit">
+                                <span data-i18n="form-submit">Solicitar diagnóstico técnico</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+
+                            <div id="cf-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -505,9 +913,11 @@
                     <div class="footer-col-title" data-i18n="footer-nav-title">Navegación</div>
                     <ul class="footer-links-list">
                         <li><a href="#soluciones" data-i18n="nav-sol">Soluciones</a></li>
-                        <li><a href="#impacto" data-i18n="nav-imp">Impacto</a></li>
+                        <li><a href="#casos" data-i18n="nav-cases">Casos</a></li>
                         <li><a href="#educacion" data-i18n="nav-edu">Educación Superior</a></li>
+                        <li><a href="#proceso" data-i18n="nav-process">Proceso</a></li>
                         <li><a href="#stack" data-i18n="nav-stack">Tecnología</a></li>
+                        <li><a href="#faq" data-i18n="nav-faq">FAQ</a></li>
                     </ul>
                 </div>
 
@@ -529,7 +939,7 @@
     </footer>
 
     <!-- Main JS Application Logic -->
-    <script src="main.js?v=2.2"></script>
+    <script src="main.js?v=2.3"></script>
 
     <!-- Chatwoot Support Widget (Production Integration Preserved) -->
     <script>
