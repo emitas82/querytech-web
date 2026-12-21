@@ -137,6 +137,38 @@ a {
     transition: all 0.2s ease;
 }
 
+/* Accessibility: Skip Link & Keyboard Focus */
+.skip-to-content {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 9999;
+    background: var(--brand-primary);
+    color: #FFFFFF;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: top 0.2s ease;
+}
+
+.skip-to-content:focus {
+    top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Offset for sticky navbar when jumping to anchor sections */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
 /* --- 3. Top System Status Bar --- */
 .top-bar {
     width: 100%;
@@ -336,11 +368,13 @@ html.dark-theme .site-nav.nav-scrolled {
     transition: color 0.2s ease;
 }
 
-.nav-link-item:hover {
+.nav-link-item:hover,
+.nav-link-item.active {
     color: var(--brand-primary);
 }
 
-html.dark-theme .nav-link-item:hover {
+html.dark-theme .nav-link-item:hover,
+html.dark-theme .nav-link-item.active {
     color: var(--brand-light);
 }
 
@@ -356,7 +390,8 @@ html.dark-theme .nav-link-item:hover {
     border-radius: 2px;
 }
 
-.nav-link-item:hover::after {
+.nav-link-item:hover::after,
+.nav-link-item.active::after {
     width: 100%;
 }
 
@@ -1079,6 +1114,11 @@ html.dark-theme .edu-pillar-icon {
     z-index: 2;
 }
 
+/* Always keep footer logo crisp white over dark footer background */
+.site-footer .brand-logo {
+    filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(255, 255, 255, 0.2));
+}
+
 .footer-top-grid {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
@@ -1130,6 +1170,25 @@ html.dark-theme .edu-pillar-icon {
 }
 
 /* --- 13. Mobile Drawer Navigation --- */
+.mobile-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 13, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-drawer-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
 .mobile-drawer {
     position: fixed;
     top: 0;
@@ -1180,14 +1239,22 @@ html.dark-theme .edu-pillar-icon {
     color: var(--text-primary);
 }
 
+.mobile-nav-link.active {
+    color: var(--brand-primary);
+}
+
+html.dark-theme .mobile-nav-link.active {
+    color: var(--brand-light);
+}
+
 .mobile-drawer-footer {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
 
-/* --- 14. Scroll Reveal Animations --- */
-.reveal-on-scroll {
+/* --- 14. Scroll Reveal Animations (Progressive Enhancement) --- */
+html.js-enabled .reveal-on-scroll {
     opacity: 0;
     transform: translateY(32px);
     transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
@@ -1195,7 +1262,7 @@ html.dark-theme .edu-pillar-icon {
     will-change: opacity, transform;
 }
 
-.reveal-on-scroll.is-revealed {
+html.js-enabled .reveal-on-scroll.is-revealed {
     opacity: 1;
     transform: translateY(0);
 }
@@ -1205,6 +1272,24 @@ html.dark-theme .edu-pillar-icon {
 .delay-2 { transition-delay: 0.2s; }
 .delay-3 { transition-delay: 0.3s; }
 .delay-4 { transition-delay: 0.4s; }
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html.js-enabled .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+}
 
 /* --- 15. Responsive Breakpoints --- */
 @media (max-width: 1024px) {

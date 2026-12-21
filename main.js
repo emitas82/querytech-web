@@ -7,6 +7,9 @@
 // --- 1. Multilanguage Translations Dictionary ---
 const translations = {
     es: {
+        "page-title": "QueryTECH | Partner Estratégico de IA & Analítica Predictiva",
+        "page-desc": "Expertos en retención académica, analítica avanzada con Power BI y arquitecturas modernas de datos en Azure y AWS. Partner de IA y Big Data para universidades y empresas.",
+        "skip-link": "Saltar al contenido principal",
         "status-live": "OPERATIVO",
         "nav-sol": "Soluciones",
         "nav-imp": "Impacto",
@@ -20,6 +23,9 @@ const translations = {
         "hero-desc": "Diseñamos ecosistemas de datos de próxima generación y modelos predictivos especializados en retención académica, optimización comercial y arquitecturas analíticas en Azure y AWS.",
         "hero-btn-primary": "Explorar soluciones",
         "hero-btn-secondary": "Agendar llamada técnica",
+        "hero-badge-1": "Arquitectos Certificados en Azure",
+        "hero-badge-2": "Analítica Predictiva para Educación Superior",
+        "hero-badge-3": "Arquitectura Medallion Lakehouse",
         
         "stat-1-num": "15",
         "stat-1-prefix": "+",
@@ -90,9 +96,13 @@ const translations = {
         "footer-about": "QueryTECH es tu partner tecnológico en IA, ingeniería de datos y analítica predictiva. Especialistas en soluciones para educación superior y enterprises.",
         "footer-nav-title": "Navegación",
         "footer-contact-title": "Contacto Directo",
+        "footer-hours": "Lunes a Viernes (09:00 - 18:00 UTC-3)",
         "footer-rights": "© 2026 QueryTECH. Todos los derechos reservados. Buenos Aires, Argentina."
     },
     en: {
+        "page-title": "QueryTECH | Strategic AI & Predictive Analytics Partner",
+        "page-desc": "Experts in student retention, advanced Power BI analytics, and modern cloud data architectures on Azure and AWS for Higher Education and enterprises.",
+        "skip-link": "Skip to main content",
         "status-live": "OPERATIONAL",
         "nav-sol": "Solutions",
         "nav-imp": "Impact",
@@ -106,6 +116,9 @@ const translations = {
         "hero-desc": "We build next-generation data ecosystems and predictive models specialized in academic student retention, business growth, and modern cloud architectures on Azure and AWS.",
         "hero-btn-primary": "Explore solutions",
         "hero-btn-secondary": "Schedule technical call",
+        "hero-badge-1": "Azure Certified Architects",
+        "hero-badge-2": "Higher-Ed Predictive Analytics",
+        "hero-badge-3": "Medallion Lakehouse Stack",
         
         "stat-1-num": "15",
         "stat-1-prefix": "+",
@@ -176,9 +189,13 @@ const translations = {
         "footer-about": "QueryTECH is your strategic partner in AI, data engineering, and predictive analytics. Specialists in higher education and corporate enterprises.",
         "footer-nav-title": "Navigation",
         "footer-contact-title": "Direct Contact",
+        "footer-hours": "Monday to Friday (09:00 - 18:00 UTC-3)",
         "footer-rights": "© 2026 QueryTECH. All rights reserved. Buenos Aires, Argentina."
     },
     pt: {
+        "page-title": "QueryTECH | Parceiro Estratégico de IA & Análise Preditiva",
+        "page-desc": "Especialistas em retenção acadêmica, análise avançada com Power BI e arquiteturas modernas de dados no Azure e AWS para Ensino Superior e empresas.",
+        "skip-link": "Pular para o conteúdo principal",
         "status-live": "OPERACIONAL",
         "nav-sol": "Soluções",
         "nav-imp": "Impacto",
@@ -192,6 +209,9 @@ const translations = {
         "hero-desc": "Construímos ecossistemas modernos de dados e modelos preditivos especializados em retenção acadêmica, otimização comercial e arquiteturas em nuvem no Azure e AWS.",
         "hero-btn-primary": "Explorar soluções",
         "hero-btn-secondary": "Agendar chamada técnica",
+        "hero-badge-1": "Arquitetos Certificados no Azure",
+        "hero-badge-2": "Análise Preditiva para Ensino Superior",
+        "hero-badge-3": "Arquitetura Medallion Lakehouse",
         
         "stat-1-num": "15",
         "stat-1-prefix": "+",
@@ -262,6 +282,7 @@ const translations = {
         "footer-about": "QueryTECH é seu parceiro estratégico em IA, engenharia de dados e análise preditiva. Especialistas em ensino superior e empresas.",
         "footer-nav-title": "Navegação",
         "footer-contact-title": "Contato Direto",
+        "footer-hours": "Segunda a Sexta (09:00 - 18:00 UTC-3)",
         "footer-rights": "© 2026 QueryTECH. Todos os direitos reservados. Buenos Aires, Argentina."
     }
 };
@@ -274,8 +295,20 @@ function setLanguage(lang) {
     currentLang = lang;
     localStorage.setItem('querytech_lang', lang);
 
+    // Sync document language and metadata
+    document.documentElement.lang = lang;
+    if (translations[lang]['page-title']) {
+        document.title = translations[lang]['page-title'];
+    }
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && translations[lang]['page-desc']) {
+        metaDesc.setAttribute('content', translations[lang]['page-desc']);
+    }
+
     document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        const isActive = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
     });
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -285,8 +318,9 @@ function setLanguage(lang) {
         }
     });
 
-    // Re-trigger counter values if needed
+    // Re-trigger counter values and clock month localization
     updateCounterValues(lang);
+    updateClockDisplay();
 }
 
 function updateCounterValues(lang) {
@@ -338,26 +372,41 @@ function toggleTheme() {
     setTheme(isLight ? 'dark' : 'light');
 }
 
-// --- 4. Live UTC-3 Clock ---
-function startClock() {
+// --- 4. Live UTC-3 Clock (Buenos Aires timezone for both time & date) ---
+const clockMonths = {
+    es: ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'],
+    en: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
+    pt: ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ']
+};
+
+function updateClockDisplay() {
     const clockEl = document.getElementById('live-clock');
     if (!clockEl) return;
 
-    function update() {
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('es-AR', {
-            hour12: false,
-            timeZone: 'America/Argentina/Buenos_Aires'
-        });
-        const day = String(now.getDate()).padStart(2, '0');
-        const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-        const monthStr = months[now.getMonth()];
-        const year = now.getFullYear();
-        clockEl.textContent = `UTC-3 ${timeStr} • ${day} ${monthStr} ${year}`;
-    }
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    }).formatToParts(now);
 
-    update();
-    setInterval(update, 1000);
+    const map = {};
+    parts.forEach(p => { map[p.type] = p.value; });
+
+    const months = clockMonths[currentLang] || clockMonths.es;
+    const monthIndex = Math.max(0, Math.min(11, parseInt(map.month, 10) - 1));
+    const timeStr = `${map.hour}:${map.minute}:${map.second}`;
+    clockEl.textContent = `UTC-3 ${timeStr} • ${map.day} ${months[monthIndex]} ${map.year}`;
+}
+
+function startClock() {
+    updateClockDisplay();
+    setInterval(updateClockDisplay, 1000);
 }
 
 // --- 5. Animated Number Counters (Scroll triggered) ---
@@ -450,6 +499,7 @@ function initNavbarScroll() {
 function initMobileMenu() {
     const toggleBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
     const closeBtn = document.getElementById('mobile-drawer-close');
     const links = document.querySelectorAll('.mobile-nav-link');
 
@@ -457,12 +507,16 @@ function initMobileMenu() {
 
     function openMenu() {
         drawer.classList.add('active');
+        drawer.setAttribute('aria-hidden', 'false');
+        if (backdrop) backdrop.classList.add('active');
         toggleBtn.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
     }
 
     function closeMenu() {
         drawer.classList.remove('active');
+        drawer.setAttribute('aria-hidden', 'true');
+        if (backdrop) backdrop.classList.remove('active');
         toggleBtn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
     }
@@ -474,6 +528,7 @@ function initMobileMenu() {
     });
 
     if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+    if (backdrop) backdrop.addEventListener('click', closeMenu);
 
     links.forEach(link => {
         link.addEventListener('click', () => {
@@ -486,6 +541,30 @@ function initMobileMenu() {
             closeMenu();
         }
     });
+}
+
+// --- 8b. Navbar Scrollspy ---
+function initScrollspy() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link-item, .mobile-nav-link');
+    if (!sections.length || !navLinks.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    const isMatch = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', isMatch);
+                });
+            }
+        });
+    }, {
+        rootMargin: '-35% 0px -55% 0px',
+        threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
 }
 
 // --- 9. Interactive Bento Card Mouse Light Glow ---
@@ -515,6 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initNavbarScroll();
     initMobileMenu();
+    initScrollspy();
     initCardGlowEffect();
 
     // Event listeners for theme and language
